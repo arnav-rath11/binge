@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { @apply bg-ink font-sans text-cream antialiased; }
+:focus-visible { outline: 3px solid #ffc25c; outline-offset: 2px; }
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-dusk px-7 py-3 font-semibold text-ink shadow-lg shadow-coral/20 transition hover:brightness-110; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 font-semibold backdrop-blur transition hover:bg-white/20 disabled:opacity-50; }
+  .btn-round { @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-ink/70 transition hover:bg-line; }
+  .ctl { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold transition hover:bg-white/15; }
+  .big { @apply pointer-events-auto flex items-center justify-center rounded-full bg-ink/60 backdrop-blur transition hover:bg-ink/85; }
+  .chip { @apply rounded-full border border-line px-4 py-1.5 text-sm transition hover:border-violet; }
+  .chip[aria-pressed="true"] { @apply border-transparent bg-cream text-ink; }
+  .field { @apply rounded-xl border border-line bg-panel px-3 py-2; }
+  .page { @apply mx-auto max-w-[1500px] px-4 py-8 sm:px-10; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Buffering ring: 64 px, white, 3 px stroke, one turn per second. */
+.spinner { width: 64px; height: 64px; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+video::cue { background: rgba(0, 0, 0, 0.7); }
